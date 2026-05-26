@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- =========CSS========= -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- =========Iconscount CSS========= -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+
+    <title>Responsive Registration From </title>
+</head>
+
+<body>
+    <div class="container">
+        <header>Registration</header>
+        <form id="registrationForm" action="#">
+            <div class="form first">
+                <div class="details personal">
+                    <span class="title">Personal Details </span>
+
+                    <div class="fields">
+                        <div class="input-field">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="Enter Your name">
+                        </div>
+
+                        <div class="input-field">
+                            <label>Date of Birth</label>
+                            <input type="date" placeholder="Enter birth date">
+
+                        </div>
+
+                        <div class="input-field">
+                            <label>Email</label>
+                            <input type="text" placeholder="Enter your email">
+                        </div>
+
+                        <div class="input-field">
+                            <label>Mobile Number</label>
+                            <input type="number" placeholder="Enter mobile number">
+
+                        </div>
+
+                        <div class="input-field">
+                            <label>Gender</label>
+                            <input type="gender" placeholder="Enter your gender">
+
+                        </div>
+
+                        <div class="input-field">
+                            <label>Occupation</label>
+                            <input type="text" placeholder="Enter your occupation">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details ID">
+                    <span class="title">Identity Details </span>
+
+                    <div class="fields">
+                        <div class="input-field">
+                            <label>ID Type</label>
+                            <input type="text" placeholder="Enter ID type">
+                        </div>
+
+                        <div class="input-field">
+                            <label>ID Number</label>
+                            <input type="number" placeholder="Enter ID number">
+
+                        </div>
+
+                        <div class="input-field">
+                            <label>Issued Authority</label>
+                            <input type="text" placeholder="Enter issued authority">
+                        </div>
+
+                        <div class="input-field">
+                            <label>Issued State</label>
+                            <input type="text" placeholder="Enter issued state">
+
+                        </div>
+
+                        <div class="input-field">
+                            <label>Issued Date</label>
+                            <input type="date" placeholder="Enter your issued date">
+
+                        </div>
+
+                        <div class="input-field">
+                            <label>Expiry Date</label>
+                            <input type="date" placeholder="Enter expiry date">
+                        </div>
+                    </div>
+
+                    <button class="nextBtn" type="submit">
+                        <span class="btnText">Next</span>
+                        <i class="uil uil-navigator"></i>
+                    </button>
+
+                </div>
+            </div>
+ 
+        </form>
+        <script>
+document.getElementById('registrationForm').addEventListener('submit', function(e) {
+    // Get form fields
+    const name = document.querySelector('input[placeholder="Enter Your name"]');
+    const dob = document.querySelector('input[type="date"]:not([placeholder="Enter your issued date"])');
+    const email = document.querySelector('input[placeholder="Enter your email"]');
+    const mobile = document.querySelector('input[placeholder="Enter mobile number"]');
+    const gender = document.querySelector('input[placeholder="Enter your gender"]');
+    const occupation = document.querySelector('input[placeholder="Enter your occupation"]');
+    const idType = document.querySelector('input[placeholder="Enter ID type"]');
+    const idNumber = document.querySelector('input[placeholder="Enter ID number"]');
+    const issuedAuthority = document.querySelector('input[placeholder="Enter issued authority"]');
+    const issuedState = document.querySelector('input[placeholder="Enter issued state"]');
+    const issuedDate = document.querySelector('input[placeholder="Enter your issued date"]');
+    const expiryDate = document.querySelector('input[placeholder="Enter expiry date"]');
+
+    let errors = [];
+
+    if (!name.value.trim()) errors.push("Full Name is required.");
+    if (!dob.value) errors.push("Date of Birth is required.");
+    if (!email.value.trim() || !/^\S+@\S+\.\S+$/.test(email.value)) errors.push("Valid Email is required.");
+    if (!mobile.value.trim() || mobile.value.length < 10) errors.push("Valid Mobile Number is required.");
+    if (!gender.value.trim()) errors.push("Gender is required.");
+    if (!occupation.value.trim()) errors.push("Occupation is required.");
+    if (!idType.value.trim()) errors.push("ID Type is required.");
+    if (!idNumber.value.trim()) errors.push("ID Number is required.");
+    if (!issuedAuthority.value.trim()) errors.push("Issued Authority is required.");
+    if (!issuedState.value.trim()) errors.push("Issued State is required.");
+    if (!issuedDate.value) errors.push("Issued Date is required.");
+    if (!expiryDate.value) errors.push("Expiry Date is required.");
+
+    if (errors.length > 0) {
+        e.preventDefault(); // Prevent form submission
+        alert(errors.join("\n")); // Show error messages
+    }
+});
+        </script>
+          
+    </div>
+</body>
+
+</html>
